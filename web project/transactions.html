@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transactions | Spend Smart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <b>Spend Smart</b>
+  <a href="index.html" id="n1">Dashboard</a>
+  <a href="add.html" id="n2">Add</a>
+  <a href="transactions.html" id="n3" class="active">Transactions</a>
+  <a href="budget.html" id="n4">50/30/20</a>
+  <a href="settings.html" id="n5">Settings</a>
+</nav>
+<main><!--primary unique content-->
+  <h1>All Transactions</h1>
+  <div class="card">
+    <div class="row" style="margin-bottom:16px">
+      <input id="search" placeholder="Search transactions…">
+      <select id="filter">
+        <option value="all">All types</option>
+        <option value="income">Income only</option>
+        <option value="expense">Expenses only</option>
+      </select>
+    </div>
+    <ul id="list"></ul><!--empty unordered list as a placeholder-->
+  </div>
+</main>
+
+<script src="app.js"></script>
+<script>
+const ul = document.getElementById("list");<!--stores a dom refrence to the unordered list  so it can inject or clear items-->
+const search = document.getElementById("search");<!--stores a dom refrence to the unordered list  so it can read the users text input-->
+const filter = document.getElementById("filter");<!--stores a dom refrence to the unordered list  so it can read the selected dropdown value-->
+
+function remove(id){<!--function to remove a transaction from the list-->
+  if (confirm("Delete this transaction?")){
+    saveTx(getTx().filter(t => t.id !== id));
+    render();
+  }
+}
+
+function render(){<!--function to render the list of transactions based on the search and filter criteria-->
+  const q = search.value.toLowerCase();<!--: Reads the search box text and converts it to lowercase so searches are case-insensitive-->
+  const list = getTx()<!--: Retrieves the list of transactions from local storage or a data source-->
+    .filter(t => (filter.value === "all" || t.type === filter.value) && t.text.toLowerCase().includes(q))<!--: Filters the transactions based on the selected filter (all, income, expense) and whether the transaction text includes the search query-->
+    .sort((a,b) => b.date.localeCompare(a.date));<!--: Sorts the filtered transactions by date in descending order -->
+  ul.innerHTML = "";
+  list.forEach(t => ul.append(txItem(t, remove)));<!--: For each transaction in the filtered and sorted list, it creates a list item using the txItem function and appends it to the unordered list. The remove function is passed as a callback to handle deletion of transactions.-->
+  if (!list.length) ul.innerHTML = '<p class="empty">Nothing found.</p>';<!--: Displays a message if no transactions match the search and filter criteria-->
+}
+search.oninput = render; filter.onchange = render; render();<!--: Sets up event listeners for the search input and filter dropdown. Whenever the user types in the search box or changes the filter, the render function is called to update the displayed list of transactions. The initial call to render() ensures that the list is populated when the page loads.-->
+</script>
+</body>
+</html>

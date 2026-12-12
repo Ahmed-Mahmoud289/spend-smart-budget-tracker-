@@ -1,0 +1,326 @@
+/* ===== Spend Smart — Fintech Design System ===== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg:       #0F1729;
+  --surface:  #1A2440;
+  --card:     #202C48;
+  --card-alt: #253050;
+  --border:   rgba(255,255,255,0.07);
+  --ink:      #E8EDF5;
+  --mute:     #6B7FA3;
+  --dim:      #9AAAC4;
+  --acc:      #00C896;
+  --acc-dim:  rgba(0,200,150,0.12);
+  --acc-hover:#00E5AD;
+  --green:    #10B981;
+  --green-bg: rgba(16,185,129,0.1);
+  --red:      #F43F5E;
+  --red-bg:   rgba(244,63,94,0.1);
+  --orange:   #F59E0B;
+  --blue:     #3B82F6;
+  --nav-h:    56px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* ── Nav ── */
+nav {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  height: var(--nav-h);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+nav b {
+  color: var(--acc);
+  font-size: 16px;
+  font-weight: 700;
+  margin-right: 20px;
+  letter-spacing: -0.3px;
+}
+
+nav a {
+  color: var(--mute);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color .15s, background .15s;
+}
+
+nav a:hover { color: var(--ink); background: rgba(255,255,255,0.05); }
+nav a.active { color: var(--acc); background: var(--acc-dim); }
+
+/* ── Layout ── */
+main {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+h1 {
+  margin: 0 0 20px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  color: var(--ink);
+}
+
+h3 {
+  margin: 0 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dim);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* ── Cards ── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+/* ── Stat cards row ── */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.cards .card {
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.cards .card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px;
+  height: 100%;
+  border-radius: 12px 0 0 12px;
+}
+
+.cards .card:nth-child(1)::before { background: var(--green); }
+.cards .card:nth-child(2)::before { background: var(--red); }
+.cards .card:nth-child(3)::before { background: var(--acc); }
+
+.cards small {
+  color: var(--mute);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+.cards h2 {
+  margin: 6px 0 0;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+/* ── Colors ── */
+.income  { color: var(--green); }
+.expense { color: var(--red); }
+
+/* ── Form controls ── */
+label {
+  display: block;
+  margin: 12px 0 5px;
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--dim);
+}
+
+input, select {
+  font: inherit;
+  padding: 9px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  width: 100%;
+  color: var(--ink);
+  font-size: 14px;
+  outline: none;
+  transition: border-color .15s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+input:focus, select:focus { border-color: var(--acc); }
+input::placeholder { color: var(--mute); }
+
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B7FA3' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+}
+
+select option { background: var(--card); }
+
+/* ── Buttons ── */
+button, .btn {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: opacity .15s, background .15s;
+  width: auto;
+  background: var(--acc);
+  color: #0F1729;
+}
+
+button:hover, .btn:hover { opacity: .88; }
+button.grey, .btn.grey { background: var(--card-alt); color: var(--dim); border: 1px solid var(--border); }
+button.danger { background: var(--red-bg); color: var(--red); border: 1px solid rgba(244,63,94,0.2); }
+button.danger:hover { background: var(--red); color: #fff; }
+
+/* ── Row layouts ── */
+.row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.row > * { flex: 1; min-width: 140px; }
+
+/* ── Transactions list ── */
+ul { list-style: none; margin: 0; padding: 0; }
+
+li.tx {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+li.tx:last-child { border: 0; }
+
+li.tx small {
+  color: var(--mute);
+  display: block;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+li.tx .tx-cat {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--acc-dim);
+  color: var(--acc);
+  margin-right: 6px;
+}
+
+li.tx b:first-child { font-weight: 600; font-size: 14px; }
+
+/* ── Messages ── */
+.msg {
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-top: 12px;
+  display: none;
+  font-size: 13px;
+}
+.msg.err { display: block; background: var(--red-bg); color: var(--red); border: 1px solid rgba(244,63,94,0.2); }
+.msg.ok  { display: block; background: var(--green-bg); color: var(--green); border: 1px solid rgba(16,185,129,0.2); }
+
+/* ── Progress bars ── */
+.bar {
+  height: 8px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 99px;
+  overflow: hidden;
+  margin: 10px 0 6px;
+}
+.bar div {
+  height: 100%;
+  width: 0;
+  border-radius: 99px;
+  transition: width .5s cubic-bezier(.4,0,.2,1);
+}
+
+/* ── Budget group cards ── */
+.budget-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 12px;
+}
+.budget-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 2px;
+}
+.budget-meta b { font-size: 15px; font-weight: 600; }
+.budget-meta span { font-size: 13px; color: var(--mute); }
+.budget-note { font-size: 13px; color: var(--dim); margin-top: 2px; }
+.budget-pct { font-size: 12px; font-weight: 700; color: var(--mute); }
+
+/* ── Empty state ── */
+.empty {
+  color: var(--mute);
+  text-align: center;
+  padding: 28px 0;
+  font-size: 14px;
+}
+
+/* ── Month picker ── */
+input[type="month"] {
+  max-width: 200px;
+  margin-bottom: 16px;
+  color-scheme: dark;
+}
+
+/* ── Settings rows ── */
+.setting-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  align-items: flex-end;
+}
+.setting-row > div { flex: 1; min-width: 120px; }
+
+/* ── Divider ── */
+.divider { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--surface); border-radius: 99px; }

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add Transaction | Spend Smart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <b>Spend Smart</b>
+  <a href="index.html" id="n1">Dashboard</a>
+  <a href="add.html" id="n2" class="active">Add</a>
+  <a href="transactions.html" id="n3">Transactions</a>
+  <a href="budget.html" id="n4">50/30/20</a>
+  <a href="settings.html" id="n5">Settings</a>
+</nav>
+<main>
+  <h1>Add a transaction</h1>
+  <div class="card">
+    <label for="text">Description</label>
+    <input id="text" placeholder="e.g. Lunch, Monthly rent, Freelance payment">
+
+    <div class="row">
+      <div>
+        <label for="amount">Amount (EGP)</label>
+        <input id="amount" type="number" min="1" placeholder="0">
+      </div>
+      <div>
+        <label for="type">Type</label>
+        <select id="type">
+          <option value="expense">Expense</option>
+          <option value="income">Income</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="category">Category</label>
+        <select id="category"></select>
+      </div>
+      <div>
+        <label for="date">Date</label>
+        <input id="date" type="date">
+      </div>
+    </div>
+
+    <button id="save">Save transaction</button>
+    <div class="msg" id="msg"></div>
+  </div>
+</main>
+
+<script src="app.js"></script>
+<script>
+const type = document.getElementById("type"), cat = document.getElementById("category");
+document.getElementById("date").value = today();
+
+function fillCategories(){
+  cat.innerHTML = "";
+  Object.keys(CATS)
+    .filter(c => (CATS[c] === "income") === (type.value === "income"))
+    .forEach(c => cat.add(new Option(c, c)));
+}
+type.onchange = fillCategories; fillCategories();
+
+document.getElementById("save").onclick = () => {
+  const text   = document.getElementById("text").value.trim();
+  const amount = Number(document.getElementById("amount").value);
+  const date   = document.getElementById("date").value;
+  const msg    = document.getElementById("msg");
+  if (!text || !(amount > 0) || !date){
+    msg.className = "msg err";
+    msg.textContent = "Please fill every field and enter an amount above 0.";
+    return;
+  }
+  const list = getTx();
+  list.push({ id: Date.now(), text, amount, type: type.value, category: cat.value, date });
+  saveTx(list);
+  location.href = "transactions.html";
+};
+</script>
+</body>
+</html>

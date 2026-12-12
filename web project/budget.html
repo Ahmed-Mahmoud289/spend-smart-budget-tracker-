@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>50/30/20 Budget | Spend Smart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <b>Spend Smart</b>
+  <a href="index.html" id="n1">Dashboard</a>
+  <a href="add.html" id="n2">Add</a>
+  <a href="transactions.html" id="n3">Transactions</a>
+  <a href="budget.html" id="n4" class="active">50/30/20</a>
+  <a href="settings.html" id="n5">Settings</a>
+</nav>
+<main>
+  <h1>50 / 30 / 20 Budget</h1>
+  <p style="color:var(--mute);font-size:14px;margin:0 0 16px">Budgets are calculated from your monthly income.</p>
+
+  <label for="month">Month</label>
+  <input type="month" id="month">
+
+  <div id="warn" class="msg"></div>
+  <div id="groups"></div>
+</main>
+
+<script src="app.js"></script>
+<script>
+const m = document.getElementById("month"); m.value = thisMonth();
+
+const NAMES = {
+  needs:   "Needs",
+  wants:   "Wants",
+  savings: "Savings"
+};
+const SUBTITLES = {
+  needs:   "Rent · Food · Bills · Transport",
+  wants:   "Shopping · Fun · Subscriptions",
+  savings: "Savings contributions"
+};
+const COLORS = {
+  ok:      "var(--green)",
+  warn:    "var(--orange)",
+  over:    "var(--red)",
+  savings: "var(--acc)"
+};
+
+function render(){
+  const list = inMonth(getTx(), m.value), rule = getRule();
+  const income = total(list, "income");
+  const spent = { needs:0, wants:0, savings:0 };
+  list.filter(t => t.type === "expense").forEach(t => {
+    const g = CATS[t.category];
+    if (g && spent[g] !== undefined) spent[g] += t.amount;
+  });
+
+  const warn = document.getElementById("warn");
+  const box  = document.getElementById("groups");
+  box.innerHTML = "";
+
+  if (!income){
+    warn.className = "msg err";
+    warn.textContent = "No income recorded this month. Add an income entry to see your budget limits.";
+  } else {
+    warn.className = "msg";
+    warn.textContent = "";
+  }
+
+  for (const g of ["needs","wants","savings"]){
+    const limit = income * rule[g] / 100;
+    const pct   = limit ? Math.min(spent[g] / limit * 100, 100) : 0;
+    const raw   = limit ? spent[g] / limit * 100 : 0;
+
+    let barColor, note;
+    if (g === "savings"){
+      barColor = raw >= 100 ? COLORS.ok : COLORS.savings;
+      note = raw >= 100
+        ? "Goal reached — well done!"
+        : money(Math.max(limit - spent[g], 0)) + " remaining to hit your goal";
+    } else {
+      if (raw > 100)     barColor = COLORS.over;
+      else if (raw >= 80) barColor = COLORS.warn;
+      else                barColor = COLORS.ok;
+      note = spent[g] > limit
+        ? "Over budget by " + money(spent[g] - limit)
+        : money(limit - spent[g]) + " remaining";
+    }
+
+    const c = document.createElement("div"); c.className = "budget-card";
+    c.innerHTML = `
+      <div class="budget-meta">
+        <div>
+          <b>${NAMES[g]}</b>
+          <small style="display:block;color:var(--mute);font-size:12px;margin-top:2px">${SUBTITLES[g]}</small>
+        </div>
+        <span style="font-size:13px;color:var(--mute)">${rule[g]}% of income</span>
+      </div>
+      <div class="bar"><div style="width:${pct}%;background:${barColor}"></div></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline">
+        <span class="budget-note">${note}</span>
+        <span class="budget-pct">${money(spent[g])} / ${money(limit)}</span>
+      </div>
+    `;
+    box.append(c);
+  }
+}
+m.onchange = render; render();
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Spend Smart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <b>Spend Smart</b>
+  <a href="index.html" id="n1" class="active">Dashboard</a><!--: The "Dashboard" link is marked as active to indicate that the user is currently on the dashboard page. This is typically done by adding a specific class (in this case, "active") to the link element.-->
+  <a href="add.html" id="n2">Add</a><!--: The "Add" link allows users to navigate to a page where they can add new transactions. It is not marked as active because the user is not currently on that page.-->
+  <a href="transactions.html" id="n3">Transactions</a><!--: The "Transactions" link allows users to navigate to a page where they can view all their transactions. -->
+  <a href="budget.html" id="n4">50/30/20</a><!--: The "50/30/20" link allows users to navigate to a page where they can manage their budget according to the 50/30/20 rule. -->
+  <a href="settings.html" id="n5">Settings</a><!--: The "Settings" link allows users to navigate to a page where they can manage their account settings. -->
+</nav>
+<main>
+  <h1>Dashboard</h1>
+
+  <label for="month">Month</label>
+  <input type="month" id="month">
+
+  <div class="cards">
+    <div class="card">
+      <small>Income</small><!--: This section of the dashboard displays the total income for the selected month. The "Income" label is shown in a smaller font size, and the total amount is displayed in a larger font size with a class of "income" to style it appropriately. -->
+      <h2 class="income" id="inc"></h2>
+    </div>
+    <div class="card">
+      <small>Expenses</small><!--: This section of the dashboard displays the total expenses for the selected month. The "Expenses" label is shown in a smaller font size, and the total amount is displayed in a larger font size with a class of "expense" to style it appropriately. -->
+      <h2 class="expense" id="exp"></h2>
+    </div>
+    <div class="card">
+      <small>Balance</small><!--: This section of the dashboard displays the balance for the selected month, which is calculated as the difference between total income and total expenses. The "Balance" label is shown in a smaller font size, and the balance amount is displayed in a larger font size. The class of the balance amount will change dynamically based on whether the balance is positive (income) or negative (expense). -->
+      <h2 id="bal"></h2>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Recent transactions</h3><!--: This section of the dashboard displays a list of recent transactions for the selected month. The heading "Recent transactions" is shown in a larger font size, and an unordered list with the ID "list" is used to display the individual transaction items. If there are no transactions for the selected month, a message will be displayed indicating that there are no transactions yet. -->
+    <ul id="list"></ul>
+    <hr class="divider">
+    <a class="btn" href="add.html">+ Add transaction</a><!--: This button allows users to navigate to the "Add transaction" page, where they can add a new transaction. The button is styled with the class "btn" to make it visually distinct and inviting for user interaction. -->
+    <a class="btn grey" href="transactions.html" style="margin-left:8px">See all</a><!--: This button allows users to navigate to the "Transactions" page, where they can view all their transactions. The button is styled with the classes "btn" and "grey" to make it visually distinct and indicate that it is a secondary action compared to the "Add transaction" button. The inline style adds a left margin to create spacing between the two buttons. -->
+  </div>
+</main>
+
+<script src="app.js"></script>
+<script>
+const m = document.getElementById("month");<!--stores a dom reference to the month dropdown -->
+m.value = thisMonth();
+
+function render(){<!--define the function that recalculates the dashboard metrics -->
+  const list = inMonth(getTx(), m.value);<!--retrieves transactions for the selected month -->
+  const inc = total(list, "income"), exp = total(list, "expense");<!--calculates total income and expenses for the selected month -->
+  document.getElementById("inc").textContent = money(inc);<!--updates the income display with the formatted total income -->
+  document.getElementById("exp").textContent = money(exp);<!--updates the expenses display with the formatted total expenses -->
+  const bal = document.getElementById("bal");<!--stores a dom reference to the balance display -->
+  bal.textContent = money(inc - exp);<!--updates the balance display with the formatted balance (income - expenses) -->
+  bal.className = inc - exp >= 0 ? "income" : "expense";<!--updates the class of the balance display based on whether it's positive or negative -->
+  const ul = document.getElementById("list"); ul.innerHTML = "";<!--clears the transaction list -->
+  list.sort((a,b) => b.date.localeCompare(a.date)).slice(0,5).forEach(t => ul.append(txItem(t)));<!--chains the sorted and sliced transaction list to create and append transaction items to the unordered list -->
+  if (!list.length) ul.innerHTML = '<p class="empty">No transactions this month yet.</p>';<!--displays a message if no transactions are found for the selected month -->
+}
+m.onchange = render; render();<!--attaches the render function to the month dropdown's change event and calls it initially -->
+</script>
+</body>
+</html>

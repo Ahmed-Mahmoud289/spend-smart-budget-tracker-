@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings | Spend Smart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <b>Spend Smart</b>
+  <a href="index.html" id="n1">Dashboard</a>
+  <a href="add.html" id="n2">Add</a>
+  <a href="transactions.html" id="n3">Transactions</a>
+  <a href="budget.html" id="n4">50/30/20</a>
+  <a href="settings.html" id="n5" class="active">Settings</a>
+</nav>
+<main>
+  <h1>Settings</h1>
+
+  <div class="card">
+    <h3>Budget rule</h3>
+    <p style="color:var(--mute);font-size:13px;margin:0 0 14px">The three percentages must add up to 100.</p>
+    <div class="row">
+      <div><label for="needs">Needs %</label><input id="needs" type="number" min="0" max="100"></div>
+      <div><label for="wants">Wants %</label><input id="wants" type="number" min="0" max="100"></div>
+      <div><label for="savings">Savings %</label><input id="savings" type="number" min="0" max="100"></div>
+    </div>
+    <button id="saveRule">Save percentages</button>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="card">
+    <h3>Data</h3>
+    <p style="color:var(--mute);font-size:13px;margin:0 0 14px">Load sample data to explore the app, or wipe everything to start fresh.</p>
+    <button class="grey" id="sample">Load sample data</button>
+    <button class="danger" id="clear" style="margin-left:10px">Delete all data</button>
+  </div>
+</main>
+
+<script src="app.js"></script>
+<script>
+const ids = ["needs","wants","savings"];
+const msg = document.getElementById("msg");
+const rule = getRule();
+ids.forEach(i => document.getElementById(i).value = rule[i]);
+
+document.getElementById("saveRule").onclick = () => {
+  const r = {};
+  ids.forEach(i => r[i] = Number(document.getElementById(i).value));
+  if (r.needs + r.wants + r.savings !== 100){
+    msg.className = "msg err";
+    msg.textContent = "The three values must add up to exactly 100.";
+    return;
+  }
+  saveRule(r);
+  msg.className = "msg ok";
+  msg.textContent = "Saved.";
+};
+
+document.getElementById("sample").onclick = () => {
+  const mo = thisMonth(), list = getTx(), id = Date.now();
+  [
+    ["Salary",     8000, "income",  "Salary"],
+    ["Rent",       2500, "expense", "Rent"],
+    ["Groceries",   900, "expense", "Food"],
+    ["Taxi",        300, "expense", "Transport"],
+    ["Cinema",      250, "expense", "Fun"],
+    ["Shoes",       700, "expense", "Shopping"],
+    ["Saved",      1000, "expense", "Savings"]
+  ].forEach((s,i) => list.push({ id:id+i, text:s[0], amount:s[1], type:s[2], category:s[3], date:mo+"-05" }));
+  saveTx(list);
+  location.href = "index.html";
+};
+
+document.getElementById("clear").onclick = () => {
+  if (confirm("Delete ALL transactions? This cannot be undone.")){
+    localStorage.removeItem("tx");
+    location.href = "index.html";
+  }
+};
+</script>
+</body>
+</html>
